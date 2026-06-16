@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lumière — Салон красоты</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --rose: #D4A5A0;
+    --rose-light: #F5EAE8;
+    --rose-dark: #8B5E5A;
+    --gold: #C9A96E;
+    --gold-light: #F5EDD8;
+    --dark: #1A1615;
+    --muted: #6B5E5C;
+    --bg: #FDFAF9;
+    --border: rgba(180, 140, 130, 0.2);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    background: var(--bg);
+    color: var(--dark);
+    line-height: 1.7;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 4rem;
+    background: rgba(253, 250, 249, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 300;
+    letter-spacing: 0.12em;
+    color: var(--dark);
+    text-decoration: none;
+  }
+
+  .logo span { color: var(--rose-dark); font-style: italic; }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2.5rem;
+  }
+
+  nav a {
+    text-decoration: none;
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    transition: color 0.2s;
+  }
+
+  nav a:hover { color: var(--dark); }
+
+  .nav-cta {
+    background: var(--dark) !important;
+    color: var(--bg) !important;
+    padding: 0.55rem 1.4rem;
+    border-radius: 2px;
+  }
+
+  .nav-cta:hover { background: var(--rose-dark) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 5rem;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6rem 4rem 6rem 4rem;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 5vw, 4.8rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--dark);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--rose-dark);
+  }
+
+  .hero-sub {
+    font-size: 0.95rem;
+    color: var(--muted);
+    max-width: 360px;
+    margin-bottom: 2.5rem;
+    line-height: 1.9;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    background: var(--dark);
+    color: var(--bg);
+    text-decoration: none;
+    padding: 0.85rem 2.2rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    transition: background 0.2s;
+    border: none;
+    cursor: pointer;
+  }
+
+  .btn-primary:hover { background: var(--rose-dark); }
+
+  .btn-outline {
+    display: inline-block;
+    border: 1px solid var(--dark);
+    color: var(--dark);
+    text-decoration: none;
+    padding: 0.85rem 2.2rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    transition: all 0.2s;
+    background: transparent;
+    cursor: pointer;
+    margin-left: 1rem;
+  }
+
+  .btn-outline:hover { background: var(--dark); color: var(--bg); }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+    background: var(--rose-light);
+  }
+
+  .hero-img-placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(160deg, #F5EAE8 0%, #EDD5CF 40%, #DDB8B0 100%);
+    display: flex;
+    align-items: flex-end;
+    padding: 2rem;
+  }
+
+  .hero-img-placeholder svg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0.15;
+  }
+
+  .hero-badge {
+    position: absolute;
+    bottom: 3rem;
+    left: -1rem;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 1rem 1.4rem;
+    border-radius: 4px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+  }
+
+  .hero-badge p { font-size: 0.72rem; color: var(--muted); letter-spacing: 0.08em; }
+  .hero-badge strong { font-size: 1.4rem; font-weight: 500; display: block; }
+
+  /* STRIP */
+  .strip {
+    background: var(--dark);
+    color: var(--bg);
+    padding: 0.9rem 4rem;
+    display: flex;
+    gap: 4rem;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .strip span {
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: rgba(255,255,255,0.55);
+  }
+
+  .strip span b { color: var(--gold); font-weight: 400; margin-right: 1rem; }
+
+  /* SERVICES */
+  .section { padding: 7rem 4rem; }
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 300;
+    line-height: 1.15;
+    margin-bottom: 3.5rem;
+    max-width: 480px;
+  }
+  .section-title em { font-style: italic; color: var(--rose-dark); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--border);
+  }
+
+  .service-card {
+    background: var(--bg);
+    padding: 2.5rem 2rem;
+    transition: background 0.2s;
+    cursor: default;
+  }
+
+  .service-card:hover { background: var(--rose-light); }
+
+  .service-icon {
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.2rem;
+    font-size: 1.1rem;
+  }
+
+  .service-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 400;
+    margin-bottom: 0.6rem;
+  }
+
+  .service-desc {
+    font-size: 0.83rem;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 1.2rem;
+  }
+
+  .service-price {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    color: var(--rose-dark);
+  }
+
+  /* ABOUT */
+  .about {
+    background: var(--rose-light);
+    padding: 7rem 4rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+
+  .about-numbers {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .about-num strong {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem;
+    font-weight: 300;
+    display: block;
+    color: var(--rose-dark);
+  }
+
+  .about-num span {
+    font-size: 0.78rem;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+  }
+
+  .about-visual {
+    aspect-ratio: 3/4;
+    background: linear-gradient(145deg, #EDD5CF 0%, #C9A69E 50%, #A87C76 100%);
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .about-visual-quote {
+    position: absolute;
+    bottom: 2rem;
+    left: 2rem;
+    right: 2rem;
+    background: rgba(253,250,249,0.92);
+    padding: 1.2rem;
+    border-radius: 2px;
+  }
+
+  .about-visual-quote p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    font-style: italic;
+    color: var(--dark);
+    line-height: 1.6;
+  }
+
+  .about-visual-quote span {
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    display: block;
+    margin-top: 0.5rem;
+  }
+
+  /* TEAM */
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .team-card { text-align: center; }
+
+  .team-avatar {
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 4px;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: white;
+  }
+
+  .team-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .team-role {
+    font-size: 0.75rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* BOOKING */
+  .booking {
+    background: var(--dark);
+    color: var(--bg);
+    padding: 7rem 4rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+
+  .booking-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3vw, 2.8rem);
+    font-weight: 300;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+  }
+
+  .booking-title em { color: var(--gold); font-style: italic; }
+  .booking-sub { font-size: 0.88rem; color: rgba(255,255,255,0.5); line-height: 1.9; }
+
+  .booking-form { display: flex; flex-direction: column; gap: 1rem; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .booking-form input,
+  .booking-form select {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: var(--bg);
+    padding: 0.85rem 1rem;
+    font-size: 0.85rem;
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    border-radius: 2px;
+    width: 100%;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .booking-form input::placeholder { color: rgba(255,255,255,0.3); }
+  .booking-form select option { background: #1A1615; }
+  .booking-form input:focus,
+  .booking-form select:focus { border-color: var(--gold); }
+
+  .btn-gold {
+    background: var(--gold);
+    color: var(--dark);
+    border: none;
+    padding: 0.9rem 2rem;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 500;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+
+  .btn-gold:hover { opacity: 0.85; }
+
+  /* REVIEWS */
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .review-card {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 1.8rem;
+    border-radius: 4px;
+  }
+
+  .stars { color: var(--gold); font-size: 0.9rem; margin-bottom: 1rem; letter-spacing: 0.1em; }
+
+  .review-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    font-style: italic;
+    line-height: 1.7;
+    color: var(--dark);
+    margin-bottom: 1.2rem;
+  }
+
+  .reviewer { display: flex; align-items: center; gap: 0.75rem; }
+
+  .reviewer-dot {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: var(--rose-light);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.8rem;
+    color: var(--rose-dark);
+    font-weight: 500;
+  }
+
+  .reviewer-name { font-size: 0.82rem; font-weight: 500; }
+  .reviewer-date { font-size: 0.72rem; color: var(--muted); }
+
+  /* FOOTER */
+  footer {
+    background: #100E0D;
+    color: rgba(255,255,255,0.45);
+    padding: 4rem;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+  }
+
+  footer .logo { color: rgba(255,255,255,0.8); margin-bottom: 1rem; display: block; }
+
+  footer p { font-size: 0.8rem; line-height: 1.8; }
+
+  footer h4 {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 1.2rem;
+  }
+
+  footer ul { list-style: none; }
+  footer li { margin-bottom: 0.6rem; }
+  footer li a {
+    color: rgba(255,255,255,0.4);
+    text-decoration: none;
+    font-size: 0.82rem;
+    transition: color 0.2s;
+  }
+  footer li a:hover { color: var(--gold); }
+
+  .footer-bottom {
+    background: #0C0B0A;
+    padding: 1.2rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-bottom p { font-size: 0.72rem; color: rgba(255,255,255,0.25); }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    nav ul { display: none; }
+    .hero, .about, .booking { grid-template-columns: 1fr; }
+    .hero-right { min-height: 40vh; }
+    .section { padding: 4rem 1.5rem; }
+    .about { padding: 4rem 1.5rem; gap: 3rem; }
+    .booking { padding: 4rem 1.5rem; gap: 3rem; }
+    .services-grid, .reviews-grid { grid-template-columns: 1fr; }
+    .team-grid { grid-template-columns: repeat(2, 1fr); }
+    footer { grid-template-columns: 1fr 1fr; padding: 3rem 1.5rem; }
+    .footer-bottom { padding: 1rem 1.5rem; flex-direction: column; gap: 0.5rem; }
+    .strip { padding: 0.9rem 1.5rem; gap: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="logo">Lumi<span>ère</span></a>
+  <ul>
+    <li><a href="#services">Услуги</a></li>
+    <li><a href="#about">О нас</a></li>
+    <li><a href="#team">Мастера</a></li>
+    <li><a href="#reviews">Отзывы</a></li>
+    <li><a href="#booking" class="nav-cta">Записаться</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Премиальный салон красоты · Москва</p>
+    <h1 class="hero-title">
+      Красота,<br>
+      которая <em>говорит</em><br>
+      за вас
+    </h1>
+    <p class="hero-sub">Авторские техники ухода, профессиональные мастера и атмосфера, где время останавливается.</p>
+    <div>
+      <a href="#booking" class="btn-primary">Записаться онлайн</a>
+      <a href="#services" class="btn-outline">Услуги</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-placeholder">
+      <svg width="220" height="280" viewBox="0 0 220 280" fill="none">
+        <ellipse cx="110" cy="100" rx="60" ry="72" stroke="#8B5E5A" stroke-width="1.5"/>
+        <path d="M50 100 Q30 160 70 220 Q110 260 150 220 Q190 160 170 100" stroke="#8B5E5A" stroke-width="1.5" fill="none"/>
+        <line x1="110" y1="28" x2="110" y2="260" stroke="#8B5E5A" stroke-width="0.8" stroke-dasharray="4 4"/>
+      </svg>
+      <div class="hero-badge">
+        <p>Довольных гостей</p>
+        <strong>4 800+</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <span><b>✦</b> Волосы</span>
+  <span><b>✦</b> Макияж</span>
+  <span><b>✦</b> Маникюр & педикюр</span>
+  <span><b>✦</b> Уход за кожей</span>
+  <span><b>✦</b> Брови & ресницы</span>
+  <span><b>✦</b> SPA-процедуры</span>
+  <span><b>✦</b> Массаж</span>
+  <span><b>✦</b> Волосы</span>
+  <span><b>✦</b> Макияж</span>
+</div>
+
+<section class="section" id="services">
+  <p class="section-label">Наши услуги</p>
+  <h2 class="section-title">Всё, что нужно для <em>вашего</em> сияния</h2>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">✂</div>
+      <h3 class="service-name">Стрижка и укладка</h3>
+      <p class="service-desc">Авторские стрижки от мастеров с международным образованием. Работаем с любым типом волос — от тонких до кудрявых.</p>
+      <p class="service-price">от 1 500 ₽</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">✦</div>
+      <h3 class="service-name">Окрашивание</h3>
+      <p class="service-desc">Балаяж, омбре, сложное многоуровневое окрашивание. Используем только безаммиачные профессиональные красители L'Oréal и Wella.</p>
+      <p class="service-price">от 3 000 ₽</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">◇</div>
+      <h3 class="service-name">Маникюр и педикюр</h3>
+      <p class="service-desc">Классический, аппаратный и комбинированный маникюр. Гель-лак, нарощенные ногти, уходовые процедуры для рук.</p>
+      <p class="service-price">от 900 ₽</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">○</div>
+      <h3 class="service-name">Уход за кожей лица</h3>
+      <p class="service-desc">Профессиональная чистка, пилинги, увлажняющие и омолаживающие маски. Индивидуальный подбор программы ухода.</p>
+      <p class="service-price">от 2 200 ₽</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">⌇</div>
+      <h3 class="service-name">Брови и ресницы</h3>
+      <p class="service-desc">Архитектура бровей, микроблейдинг, ламинирование. Наращивание, ламинирование и биозавивка ресниц.</p>
+      <p class="service-price">от 1 200 ₽</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">☽</div>
+      <h3 class="service-name">SPA и массаж</h3>
+      <p class="service-desc">Расслабляющие и лечебные техники массажа. Ароматерапия, горячие камни, антицеллюлитные программы.</p>
+      <p class="service-price">от 2 500 ₽</p>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div>
+    <p class="section-label">О салоне</p>
+    <h2 class="section-title">Место, где красота — <em>искусство</em></h2>
+    <p style="font-size:0.88rem; color:var(--muted); line-height:1.9; max-width:440px;">
+      Lumière открылся в 2014 году с простой идеей: каждый человек заслуживает ухода высшего уровня. За десять лет мы выросли из маленькой студии в один из самых любимых салонов города — сохранив тот же подход к каждому гостю.
+    </p>
+    <p style="font-size:0.88rem; color:var(--muted); line-height:1.9; max-width:440px; margin-top:1rem;">
+      Мы верим, что красота — это не маска, а отражение вашего внутреннего состояния. Наши мастера помогают его раскрыть.
+    </p>
+    <div class="about-numbers">
+      <div class="about-num"><strong>10</strong><span>лет на рынке</span></div>
+      <div class="about-num"><strong>24</strong><span>мастера в команде</span></div>
+      <div class="about-num"><strong>4.9</strong><span>средний рейтинг</span></div>
+      <div class="about-num"><strong>320+</strong><span>отзывов</span></div>
+    </div>
+  </div>
+  <div class="about-visual">
+    <svg width="80" height="120" viewBox="0 0 80 120" fill="none" opacity="0.3">
+      <ellipse cx="40" cy="40" rx="28" ry="32" stroke="white" stroke-width="1.5"/>
+      <path d="M12 40 Q6 70 20 96 Q40 115 60 96 Q74 70 68 40" stroke="white" stroke-width="1.5" fill="none"/>
+    </svg>
+    <div class="about-visual-quote">
+      <p>«Красота начинается с того момента, когда вы решаете быть собой.»</p>
+      <span>— Коко Шанель</span>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="team">
+  <p class="section-label">Наши мастера</p>
+  <h2 class="section-title">Люди, которые <em>создают</em> магию</h2>
+  <div class="team-grid">
+    <div class="team-card">
+      <div class="team-avatar" style="background: linear-gradient(145deg, #DDB8B0, #A87C76);">АМ</div>
+      <p class="team-name">Анна Михайлова</p>
+      <p class="team-role">Топ-стилист</p>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar" style="background: linear-gradient(145deg, #C9B8DD, #9A7CBB);">ЕС</div>
+      <p class="team-name">Екатерина Соколова</p>
+      <p class="team-role">Колорист</p>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar" style="background: linear-gradient(145deg, #B8D0C9, #7CA898);">МВ</div>
+      <p class="team-name">Мария Волкова</p>
+      <p class="team-role">Мастер маникюра</p>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar" style="background: linear-gradient(145deg, #D4C9A0, #A89F6E);">ОК</div>
+      <p class="team-name">Ольга Козлова</p>
+      <p class="team-role">Косметолог</p>
+    </div>
+  </div>
+</section>
+
+<section class="booking" id="booking">
+  <div>
+    <h2 class="booking-title">Запишитесь<br>на <em>удобное</em><br>время</h2>
+    <p class="booking-sub">Оставьте заявку — мы свяжемся с вами в течение 15 минут для подтверждения записи.</p>
+    <div style="margin-top:2.5rem; display:flex; flex-direction:column; gap:0.8rem;">
+      <div style="display:flex; align-items:center; gap:0.75rem; font-size:0.82rem; color:rgba(255,255,255,0.5);">
+        <span style="color:var(--gold);">✦</span> Пн–Вс: 9:00 — 21:00
+      </div>
+      <div style="display:flex; align-items:center; gap:0.75rem; font-size:0.82rem; color:rgba(255,255,255,0.5);">
+        <span style="color:var(--gold);">✦</span> ул. Садовая-Кудринская, 22
+      </div>
+      <div style="display:flex; align-items:center; gap:0.75rem; font-size:0.82rem; color:rgba(255,255,255,0.5);">
+        <span style="color:var(--gold);">✦</span> +7 (495) 123-45-67
+      </div>
+    </div>
+  </div>
+  <form class="booking-form" onsubmit="handleBook(event)">
+    <div class="form-row">
+      <input type="text" placeholder="Ваше имя" required>
+      <input type="tel" placeholder="+7 (___) ___-__-__" required>
+    </div>
+    <select required>
+      <option value="" disabled selected>Выберите услугу</option>
+      <option>Стрижка и укладка</option>
+      <option>Окрашивание</option>
+      <option>Маникюр и педикюр</option>
+      <option>Уход за кожей лица</option>
+      <option>Брови и ресницы</option>
+      <option>SPA и массаж</option>
+    </select>
+    <div class="form-row">
+      <input type="date" required>
+      <select>
+        <option value="" disabled selected>Время</option>
+        <option>09:00</option><option>10:00</option><option>11:00</option>
+        <option>12:00</option><option>13:00</option><option>14:00</option>
+        <option>15:00</option><option>16:00</option><option>17:00</option>
+        <option>18:00</option><option>19:00</option><option>20:00</option>
+      </select>
+    </div>
+    <button type="submit" class="btn-gold">Записаться →</button>
+  </form>
+</section>
+
+<section class="section" id="reviews" style="background: #FDFAF9;">
+  <p class="section-label">Отзывы</p>
+  <h2 class="section-title">Что говорят <em>наши гости</em></h2>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">«Впервые за много лет я вышла из салона и не захотела ничего менять. Анна — волшебник! Окрашивание держится уже три месяца, и никаких следов.»</p>
+      <div class="reviewer">
+        <div class="reviewer-dot">НП</div>
+        <div>
+          <p class="reviewer-name">Наталья Петрова</p>
+          <p class="reviewer-date">14 октября 2024</p>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">«Атмосфера в Lumière — это отдельное удовольствие. Прихожу сюда как на маленький отпуск. Маникюр и педикюр — топ, держатся дольше, чем в других местах.»</p>
+      <div class="reviewer">
+        <div class="reviewer-dot">ИС</div>
+        <div>
+          <p class="reviewer-name">Ирина Смирнова</p>
+          <p class="reviewer-date">2 ноября 2024</p>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">«Ольга провела потрясающий уход за лицом — кожа сияла несколько недель. Всё объяснила, порекомендовала домашний уход. Буду приходить только сюда.»</p>
+      <div class="reviewer">
+        <div class="reviewer-dot">АК</div>
+        <div>
+          <p class="reviewer-name">Алина Королёва</p>
+          <p class="reviewer-date">18 ноября 2024</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <a href="#" class="logo">Lumi<span style="color:var(--gold); font-style:italic;">ère</span></a>
+    <p>Премиальный салон красоты в самом сердце Москвы. Открыты с 2014 года.</p>
+  </div>
+  <div>
+    <h4>Услуги</h4>
+    <ul>
+      <li><a href="#">Стрижки</a></li>
+      <li><a href="#">Окрашивание</a></li>
+      <li><a href="#">Маникюр</a></li>
+      <li><a href="#">Косметология</a></li>
+      <li><a href="#">SPA</a></li>
+    </ul>
+  </div>
+  <div>
+    <h4>Информация</h4>
+    <ul>
+      <li><a href="#">О нас</a></li>
+      <li><a href="#">Мастера</a></li>
+      <li><a href="#">Акции</a></li>
+      <li><a href="#">Подарочные карты</a></li>
+    </ul>
+  </div>
+  <div>
+    <h4>Контакты</h4>
+    <ul>
+      <li><a href="#">+7 (495) 123-45-67</a></li>
+      <li><a href="#">hello@lumiere.ru</a></li>
+      <li><a href="#">Садовая-Кудринская, 22</a></li>
+      <li><a href="#">Instagram</a></li>
+      <li><a href="#">ВКонтакте</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <p>© 2024 Lumière. Все права защищены.</p>
+  <p>Политика конфиденциальности · Оферта</p>
+</div>
+
+<script>
+function handleBook(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('button');
+  btn.textContent = '✓ Заявка отправлена!';
+  btn.style.background = '#7A9E7E';
+  setTimeout(() => {
+    btn.textContent = 'Записаться →';
+    btn.style.background = '';
+    e.target.reset();
+  }, 3000);
+}
+
+const today = new Date().toISOString().split('T')[0];
+document.querySelector('input[type="date"]').setAttribute('min', today);
+</script>
+
+</body>
+</html>
